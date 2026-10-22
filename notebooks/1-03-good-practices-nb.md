@@ -198,7 +198,7 @@ Car il nous faut la possibilité d'ajouter dans l'index, non pas tout le contenu
 
 On a déjà parlé de cette feature dans vs-code, pour rappel:
 
-````{admonition} vidéo: ajouter des changements ligne par ligne
+````{admonition} vidéo: ajouter des changements ligne par ligne avec vs-code
 :class: dropdown seealso
 <!-- vscode-lines-by-lines.mp4 -->
 ```{iframe} https://www.youtube.com/embed/W9pYNXCZXbk?rel=0&amp;controls=1

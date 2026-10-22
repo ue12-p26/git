@@ -154,7 +154,8 @@ un tp plus complet où on simule un travail en groupe
 
 ## tp-pull-request-fork
 
-un TP à faire à deux  
+````{admonition} un TP à faire à deux
+:class: seealso
 
 * élève `A` crée un repo sur github, avec du contenu; le repo est **public**
 * pour la suite, c'est essentiellement élève `B` qui bosse, élève `A` peut profitablement regarder :)
@@ -168,17 +169,19 @@ un TP à faire à deux
 
 on recommence en inversant les rôles...
 
-````{admonition} indice
+```{admonition} indice
 :class: tip
 
 dans l'écran de création du PR, il y a un bouton ***"compare across forks"*** qu'il faut cliquer pour pouvoir créer une PR entre deux repos distincts
+```
 ````
 
 +++
 
 ## tp-pull-request-single-repo
 
-un TP à faire à deux  
+````{admonition} un TP à faire à deux
+:class: seealso
 
 * élève `A` crée un repo sur github, avec du contenu; le repo est **public**
 * pour la suite, c'est essentiellement élève `B` qui bosse, élève `A` peut profitablement regarder :)
@@ -198,34 +201,38 @@ Certains workflows imposent que tous les changements soient fait via une *Pull R
 
 * élève `A` va dans les *Settings/Branches* du repository et click sur l'option *'Add classic branch protection rule'*. La branche à protéger est '`main`'. Séléctionner l'option *'Require a pull request before merging'* et *'Require a pull request before merging'*
 * élève `A` et l'élève `B` essaient de pousser un changement/commit directement sur `main`. Que se passe-t-il ?
+````
 
 +++
 
 ## tp-class-text
 
-un TP à faire à toute la classe
+`````{admonition} un TP à faire à toute la classe
 
-```{admonition} Attention conflits !
+une activité où chacun met son grain de sable dans le résultat final -  plutôt à destination des avancés
+
+ce TP demande une courte préparation spécifique par groupe  
+une fois que c'est prêt vous devrez visiter une URL **dans le genre de**  
+*`https://github.com/ue12-p26/git-tp-class-text-groupe6`*  
+
+````{admonition} Attention conflits !
 :class: danger
 
 dans sa forme actuelle, ce TP va créer pas mal de conflits  
 bien que les modifications soient en effet sur des lignes distinctes, si tous les élèves modifient la même version vide du fichier, lorsque le prof accepte les PRs il y a, au fur et à mesure, de plus en plus de chance qu'un conflit apparaisse; en gros il y a conflit si on a déjà mergé une ligne immédiatement voisine de celle qu'on est en train de merger
 
 pas forcément grave en soi, mais il faut être prêt à le gérer.
-```
-
-ce TP demande une courte préparation spécifique par groupe  
-une fois que c'est prêt vous devrez visiter une URL **dans le genre de**  
-*`https://github.com/ue12-p26/git-tp-class-text-groupe3`*  
+````
 
 ````{admonition} à faire par le prof
 :class: dropdown danger
 
-à destination des avancés, et pour illustrer le cours, voici comment le prof peut faire la préparation pour cet exo  
+voici comment le prof peut faire la préparation pour cet exo  
 (avec le bon numéro de groupe *of course*)
 
 ```bash
-GRP=3
+cd /tmp
+GRP=6
   # cloner localement le repo de référence
 git clone git@github.com:ue12-p26/git-tp-class-text-template.git git-tp-class-text-groupe${GRP}
   # aller dedans
@@ -239,3 +246,4 @@ git remote add origin git@github.com:ue12-p26/git-tp-class-text-groupe${GRP}.git
 git push origin main
 ```
 ````
+`````

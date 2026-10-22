@@ -82,12 +82,37 @@ notons que `git` permet de travailler sur plusieurs branches *en parallèle*: ai
 
 +++
 
-le flot de travail usuel est
+## flot de travail usuel
 
-workflow: *espace de travail → index → dépôt*
+la plupart du temps, le workflow est: *espace de travail → index → dépôt*
 
 mais **attention**, par exemple il arrive quand on revient en arrière ou qu'on fusionne, que les fichiers soient **modifiés par git**
 
-workflow: **espace de travail ← index ← dépôt**
+si on `switch` ou `merge` (entre autres), le workflow devient: **espace de travail ← index ← dépôt**
 
 c'est pourquoi on recommande toujours d'exécuter ce type de commandes **dans un dépôt propre** (i.e. sans différence pendante)
+
++++
+
+## pour référencer un commit
+
+plus marginal, mais utile pour se déplacer dans le graphe des commits:
+
+````{grid} 2
+
+```{div}
+on peut référencer un commit:
+
+- par son SHA1 (même abrégé si non ambigu)
+- par un nom (de branche, de tag), on appelle ça une référence
+- et aussi avec les opérateurs comme
+  - `commit~2`: le grand-père
+  - `commit^2`: le deuxième parent
+```
+
+```{image} media/commit-navigation.excalidraw.svg
+```
+
+````
+
+donc e.g. `HEAD^` ou `HEAD~` sont des synonymes pour le premier parent du commit courant

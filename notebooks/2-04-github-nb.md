@@ -42,12 +42,26 @@ pour ajouter **une dimension sociale** et offrir des possibilités de collaborat
   `https://github.com/ue12-p26/git`  
   (ou encore, `git@github.com:ue12-p26/git.git` avec ssh)
 
+````{admonition} HTTPS *vs* SSH
+:class: dropdown danger
+
+pour éclaircir un peu cette histoire:
+- lorsqu'on veut consulter un repo à partir de son browser, on utilise évidemment HTTPS
+- mais ici le choix entre HTTPS et SSH, c'est pour que le client git local s'authentifie auprès de github
+- les URLs en `https://` étaient historiquement les plus simples à utiliser;
+  mais pour des raisons de sécurité (par mot de passe) elles sont maintenant bien plus fastidieuses
+- c'est pourquoi on vous a fait en début d'année le setup pour SSH,
+essentiellement tout est simple lorsqu'on pense à sélectionner le mode SSH !
+
+````
+
 `````{admonition} le remote *origin*
 :class: dropdown note
 
 toujours au sujet des noms, vous pouvez noter que le plus souvent,
-si vous avez dans votre repo local un *remote* qui s'appelle `origin`, 
-avec nos pratiques le plus souvent ce remote correspond au repo sur github:
+si vous avez dans votre repo local un *remote* qui s'appelle `origin`,
+le plus souvent ce remote correspond au repo sur github puisque, on le rappelle,
+`origin` est créé par `git clone`:
 
 ```bash
   # pour lister les remotes
@@ -61,8 +75,8 @@ git@github.com:ue12-p26/git.git
 ````{admonition} créer un alias
 :class: dropdown seealso
 
-si comme moi vous avez du mal à retenir cette dernière commande, 
-c'est le moment de vous créer un alias: 
+si comme moi vous avez du mal à retenir cette dernière commande,
+c'est le moment de vous créer un alias:
 ``` bash
 git config --global alias.url "remote get-url origin"
 ```
@@ -84,7 +98,8 @@ git@github.com:ue12-p26/git.git
 
 * un repo public peut être  
   - **lu**, et donc aussi cloné, par tout le monde  
-  - **écrit** (ou pourra pousser dedans) par une liste finie de gens définie dans les *Settings* du repo (et de l'orga)
+  - **écrit** (ou pourra pousser dedans) par une liste finie de gens  
+    définie dans les *Settings* du repo (et de l'orga)
 
 * un repo privé quant à lui peut être  
   - **lu** et **écrit** par une liste finie de gens (idem)

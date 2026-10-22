@@ -90,7 +90,8 @@ mais pour commencer, voyons `git clone`; on a rencontré et même déjà utilis�
 ```
 ````
 
-* dans un premier temps on duplique le graphe des commits - y compris bien sûr le commit courant
+* dans un premier temps on duplique le graphe des commits
+* y compris bien sûr le commit courant
 * à partir de quoi on peut remplir l'index et les fichiers
 
 +++
@@ -173,6 +174,7 @@ git remote rename origin github
 ```
 une fois qu'on a dit ça, ce n'est pas forcément une pratique recommandée pour les débutants...
 :::
+
 ````
 
 +++
@@ -188,6 +190,34 @@ qui nous répond
 ```text
 git@github.com:ue12-p26/git-sandbox.git
 ```
+
+:::{admonition} changer l'URL ?
+:class: dropdown danger
+d'ailleurs, on peut même aussi changer l'URL  
+en pratique c'est surtout utile aux élèves qui n'ont pas encore l'habitude,   
+et qui ont créé par mégarde leur *remote* avec une URL en HTTPS, au lieu de SSH:
+
+```bash
+# je me suis trompé en copiant sur github.com
+# et j'ai créé une URL https...
+sandbox Py3.14.0 🌱main 🔄[]
+❯ git remote get-url origin
+https://github.com/ue12-p26/git-sandbox.git
+
+# je peux facilement rectifier comme ceci
+sandbox Py3.14.0 🌱main 🔄[]
+❯ git remote set-url origin git@github.com:ue12-p26/git-sandbox.git
+
+sandbox Py3.14.0 🌱main 🔄[]
+❯ git remote get-url origin
+git@github.com:ue12-p26/git-sandbox.git
+
+sandbox Py3.14.0 🌱main 🔄[]
+```
+
+:::
+
+
 ````
 
 +++
@@ -249,7 +279,7 @@ le premier point important à retenir, c'est que
 
 * **dans un `pull` par contre**, c'est la partie `merge` - qu'on a déjà étudiée -  
   qui elle, peut **avoir un impact sur l'état du dépôt** (commit courant + index + fichiers)
-  
+
 donc déja, comme premier conseil, il est bon de prendre l'habitude faire `git pull` **dans un dépôt propre**
 
 +++
@@ -287,15 +317,14 @@ une fois qu'on a dit ça, si vous utilisez une GUI comme `Sourcetree` ou `Fork` 
 
 la troisième chose à retenir est que, puisque `pull` finit par faire un `merge`, tout ce qu'on a appris sur le merge s'applique ici aussi; et notamment :
 
-* premier cas (comme dans la vidéo) si le commit qui vient de l'*upstream* est un enfant de mon commit  
- (donc en gros, si je n'ai **pas créé de commit de mon coté** depuis la dernière fois que j'étais à jour)  
-  le merge va se faire en mode ***fast-forward***, on n'a pas besoin de créer un commit de fusion  
-  je me retrouve sur **le même commit** que le remote
+* premier cas: si le commit qui vient de l'*upstream* est un enfant de mon commit
+ (donc en gros, si je n'ai **pas créé de commit de mon coté** depuis la dernière fois que j'étais à jour):
+  * le merge va se faire en mode ***fast-forward***, on n'a pas besoin de créer un commit de fusion
+  * et je me retrouve sur **le même commit** que le remote
 
-* par contre, si entre temps j'avais fait un commit de mon côté, alors là le merge va **créer un commit de fusion**  
-  ça va sans dire, mais forcément le commit de fusion est créé **dans mon dépôt** bien entendu  
-  on est en train de faire un `pull`, on n'est pas du tout en train d'essayer de toucher au dépôt distant  
-  (dans lequel, de toutes façons, on n'a pas forcément le droit d'écrire, en plus)
+* par contre, si entre temps j'avais fait un commit de mon côté, alors là:
+  * le merge va **créer un commit de fusion**
+  * qui bien entendu reste **local à mon dépôt** (voir le `push` pour le chemin inverse)
 
 dans cette vidéo on va illustrer le cas où, cette fois, j'ai fait un commit de mon coté avant de `pull`:
 
@@ -310,7 +339,7 @@ dans cette vidéo on va illustrer le cas où, cette fois, j'ai fait un commit de
 
 ## *tracking branch* (optionnel)
 
-à ce stade de notre scénario, et pour faciliter la vie aux débutants, on peut en effet faire juste 
+à ce stade de notre scénario, et pour faciliter la vie aux débutants, on peut en effet faire juste
 ```bash
 git pull
 ```

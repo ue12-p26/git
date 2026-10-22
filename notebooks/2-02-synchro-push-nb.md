@@ -89,16 +89,16 @@ dans la suite de la vidéo on envisage un cas (**très fréquent**) où le push 
 
 +++
 
-## *tracking branch* (suite et fin, toujours optionnel)
+## *tracking branch* (suite et fin)
 
-pour les avancés, on peut gérer la *tracking branch* avec `push`
+toujours optionnel, pour les avancés, on peut gérer la *tracking branch* avec `push`
 
 ````{admonition} set-upstream
 :class: dropdown warning
 
 c'est le propos de l'option `--set-upstream` -- en abrégé `-u` - de `push`, qui permet d'associer une branche locale à une branche distante
 
-```bash 
+```bash
 # par exemple si on fait ceci une fois
 # on pousse la branche local devel sur la distante `devel`
 git switch devel
@@ -108,6 +108,19 @@ git push
 # et ça va bien aller pousser sur le devel distant
 ```
 ````
+
++++
+
+## *push* plusieurs branches (avancé)
+
+pour être tout à fait exhaustif, signalons que dans sa forme la plus complète, le git push permet de faire par exemple en une seule fois
+
+```bash
+git push origin main:main devel:devel
+```
+
+qui signifie comme vous le devinez de pousser le local `main` sur le `main` du remote `origin`, et pareil de pousser `devel` sur `devel`  
+dans ce cas puisqu'on est explicite, la tracking branch n'est pas utilisée
 
 +++
 
